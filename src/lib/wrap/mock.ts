@@ -98,7 +98,7 @@ export function mockWrap(login: string, includePrivate: boolean, year = 2026): W
     .sort((a, b) => b.commits - a.commits)
     .slice(0, 5);
 
-  const display = login === "demo" ? "Ada Okafor" : login;
+  const display = login === "demo" ? "Demo" : login;
 
   return {
     year,

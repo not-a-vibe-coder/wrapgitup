@@ -83,9 +83,11 @@ const intro: Slide = {
           </h2>
         </Reveal>
         <Sub delay={1.3}>
-          {d.includesPrivate
-            ? "Your whole year is here, private repos included. Let's clear the frost."
-            : "Here's your public year. Let's clear the frost."}
+          {d.user.login === "demo"
+            ? "This is a sample wrap with made-up numbers, so you can see how it works."
+            : d.includesPrivate
+              ? "Your whole year is here, private repos included. Let's clear the frost."
+              : "Here's your public year. Let's clear the frost."}
         </Sub>
       </div>
     </Body>

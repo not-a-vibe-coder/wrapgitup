@@ -50,6 +50,21 @@ export function Landing() {
   const [theme, setTheme] = useState<ThemeName>("dusk");
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
+  // Sign-in problems come back as /?connect=<reason>.
+  const reason = useSyncExternalStore(noop, () => new URLSearchParams(window.location.search).get("connect"), () => null);
+  const [dismissed, setDismissed] = useState(false);
+  const notice =
+    reason && !dismissed
+      ? ({
+          not_configured:
+            "Private repos aren't switched on yet: the GitHub App keys are missing on the server. You can still unwrap any public profile by username.",
+          denied: "GitHub sign-in was cancelled, so nothing was shared.",
+        }[reason] ?? "GitHub sign-in didn't finish. Try connecting again.")
+      : null;
+  const dismissNotice = () => {
+    setDismissed(true);
+    window.history.replaceState(null, "", "/");
+  };
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -205,6 +220,15 @@ export function Landing() {
             </a>
           </div>
         </nav>
+
+        {notice && (
+          <div role="status" className="lp-notice">
+            <p>{notice}</p>
+            <button onClick={dismissNotice} aria-label="Dismiss">
+              &times;
+            </button>
+          </div>
+        )}
 
         <h1 className="lp-h1 lp-intro lp-fade">
           Your year

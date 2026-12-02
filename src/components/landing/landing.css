@@ -261,3 +261,20 @@
   .lp-lg { display: none; }
   .lp-sm { display: inline; }
 }
+
+/* sign-in notice */
+.lp-notice {
+  position: absolute; z-index: 9; top: calc(110 * var(--u)); left: 50%; transform: translateX(-50%);
+  width: min(calc(560 * var(--u)), calc(100% - 32 * var(--u))); display: flex; gap: calc(14 * var(--u)); align-items: flex-start;
+  padding: calc(16 * var(--u)) calc(18 * var(--u)) calc(16 * var(--u)) calc(22 * var(--u)); border-radius: calc(20 * var(--u));
+  background: rgba(13, 10, 30, 0.72); border: 0.5px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+}
+.lp-notice p { margin: 0; flex: 1; font-size: calc(16 * var(--u)); line-height: 1.4; }
+.lp-notice button { font-size: calc(22 * var(--u)); line-height: 1; color: rgba(241, 238, 255, 0.7); }
+.lp-notice button:hover { color: #fff; }
+@media (max-width: 819px), (max-aspect-ratio: 4/5) {
+  .lp-notice { top: calc(64 * var(--u)); }
+  .lp-notice p { font-size: calc(13 * var(--u)); }
+}

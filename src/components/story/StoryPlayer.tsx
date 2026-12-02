@@ -128,7 +128,7 @@ export function StoryPlayer({ data, onDone }: { data: WrapData; onDone: () => vo
           <BranchProgress count={slides.length} index={index} progress={progress} />
           <div className="flex items-center justify-between font-mono text-[12px] text-frost-dim">
             <span>commit {shortHash(`${data.user.login}-${slide.id}`)}</span>
-            <span>{paused ? "paused" : `@${data.user.login}`}</span>
+            <span>{paused ? "paused" : data.user.login === "demo" ? "sample data" : `@${data.user.login}`}</span>
           </div>
         </div>
 

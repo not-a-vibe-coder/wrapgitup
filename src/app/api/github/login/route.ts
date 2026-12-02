@@ -5,7 +5,8 @@ import { randomState, STATE_COOKIE, YEAR_COOKIE } from "@/lib/github/session";
 /** Step 1 of the private flow: ask GitHub who the user is (GitHub App user authorization). */
 export function GET(req: NextRequest) {
   const cfg = appConfig();
-  if (!cfg) return NextResponse.redirect(new URL("/wrap/demo?private=1", req.url));
+  // Never fall back to sample data silently: tell the user connecting isn't available.
+  if (!cfg) return NextResponse.redirect(new URL("/?connect=not_configured", req.url));
 
   const state = randomState();
   const url = new URL("https://github.com/login/oauth/authorize");

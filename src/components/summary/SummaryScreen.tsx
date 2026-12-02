@@ -84,7 +84,11 @@ export function SummaryScreen({ data, onReplay }: { data: WrapData; onReplay: ()
         <div className="w-full max-w-[360px] space-y-7">
           <div>
             <h1 className="text-4xl font-bold tracking-[-0.03em]">Your card</h1>
-            <p className="mt-2 text-frost-dim">Pick a look, then save it or post it.</p>
+            <p className="mt-2 text-frost-dim">
+              {data.user.login === "demo"
+                ? "This card uses sample data. Unwrap your own from the home page."
+                : "Pick a look, then save it or post it."}
+            </p>
           </div>
 
           <fieldset>
