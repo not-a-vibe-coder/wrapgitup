@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 
 import { mockWrap } from "@/lib/wrap/mock";
 import { Loader } from "./story/Loader";
 import { StoryPlayer } from "./story/StoryPlayer";
+import { SummaryScreen } from "./summary/SummaryScreen";
 
 type Phase = "loading" | "story" | "summary";
 
@@ -26,11 +27,5 @@ export function WrapExperience({ login, includePrivate }: { login: string; inclu
   if (!mounted) return <div className="fixed inset-0 bg-ink" />;
   if (phase === "loading") return <Loader data={data} onDone={toStory} />;
   if (phase === "story") return <StoryPlayer data={data} onDone={toSummary} />;
-  return (
-    <div className="grid min-h-screen place-items-center">
-      <button onClick={() => setPhase("story")} className="glass rounded-full px-5 py-3">
-        Replay
-      </button>
-    </div>
-  );
+  return <SummaryScreen data={data} onReplay={() => setPhase("story")} />;
 }
