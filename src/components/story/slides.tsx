@@ -171,7 +171,7 @@ const locked: Slide = {
         </Sub>
         <Reveal delay={1.6}>
           <a
-            href="/api/github/install"
+            href="/api/github/login"
             onClick={(e) => e.stopPropagation()}
             onPointerUp={(e) => e.stopPropagation()}
             className="relative z-20 inline-flex rounded-full bg-frost px-5 py-3 text-[15px] font-semibold text-ink"
@@ -482,14 +482,14 @@ export function buildSlides(d: WrapData): Slide[] {
     intro,
     commits,
     d.includesPrivate ? privateSplit : locked,
-    streak,
+    ...(d.streak.days > 1 ? [streak] : []),
     bestMonth,
     weekday,
-    hours,
+    ...(d.hours.some((h) => h > 0) ? [hours] : []),
     ...(d.lines ? [diff] : []),
-    repos,
-    languages,
-    stars,
+    ...(d.repos.length ? [repos] : []),
+    ...(d.languages.length ? [languages] : []),
+    ...(d.stars > 0 ? [stars] : []),
     outro,
   ];
 }

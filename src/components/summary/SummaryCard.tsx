@@ -76,24 +76,30 @@ function AuroraCard({ d, showPrivate }: { d: WrapData; showPrivate: boolean }) {
         <Tile label="longest streak">{d.streak.days} days</Tile>
         <Tile label="best month">{s.month}</Tile>
         <Tile label="best day">{s.day.slice(0, 3)}</Tile>
-        <Tile label="peak hour">{s.hour}</Tile>
+        {d.hours.some((h) => h > 0) ? (
+          <Tile label="peak hour">{s.hour}</Tile>
+        ) : (
+          <Tile label="active days">{d.activeDays}</Tile>
+        )}
       </div>
 
-      <div className="glass rounded-[20px] p-3.5">
-        <div className="flex h-2 overflow-hidden rounded-full">
-          {d.languages.map((l) => (
-            <div key={l.name} style={{ width: `${l.pct}%`, background: l.color }} />
-          ))}
+      {d.languages.length > 0 && (
+        <div className="glass rounded-[20px] p-3.5">
+          <div className="flex h-2 overflow-hidden rounded-full">
+            {d.languages.map((l) => (
+              <div key={l.name} style={{ width: `${l.pct}%`, background: l.color }} />
+            ))}
+          </div>
+          <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[12px]">
+            {d.languages.slice(0, 4).map((l) => (
+              <span key={l.name} className="flex items-center gap-1.5">
+                <span className="size-2 rounded-full" style={{ background: l.color }} />
+                {l.name} <span className="font-mono text-[10px] text-frost-dim">{l.pct}%</span>
+              </span>
+            ))}
+          </div>
         </div>
-        <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[12px]">
-          {d.languages.slice(0, 4).map((l) => (
-            <span key={l.name} className="flex items-center gap-1.5">
-              <span className="size-2 rounded-full" style={{ background: l.color }} />
-              {l.name} <span className="font-mono text-[10px] text-frost-dim">{l.pct}%</span>
-            </span>
-          ))}
-        </div>
-      </div>
+      )}
 
       <div className="mt-auto flex items-end justify-between gap-3">
         {s.topRepo ? (
@@ -141,7 +147,7 @@ function LogCard({ d, showPrivate }: { d: WrapData; showPrivate: boolean }) {
           {row("streak", `${d.streak.days} days`)}
           {row("best month", s.month)}
           {row("best day", s.day)}
-          {row("peak hour", s.hour)}
+          {d.hours.some((h) => h > 0) ? row("peak hour", s.hour) : row("active days", d.activeDays)}
           {d.lines &&
             row(
               "diff",

@@ -1,0 +1,19 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { appConfig, callbackUrl, cookieOpts } from "@/lib/github/oauth";
+import { randomState, STATE_COOKIE } from "@/lib/github/session";
+
+/** Step 1 of the private flow: ask GitHub who the user is (GitHub App user authorization). */
+export function GET(req: NextRequest) {
+  const cfg = appConfig();
+  if (!cfg) return NextResponse.redirect(new URL("/wrap/demo?private=1", req.url));
+
+  const state = randomState();
+  const url = new URL("https://github.com/login/oauth/authorize");
+  url.searchParams.set("client_id", cfg.clientId);
+  url.searchParams.set("redirect_uri", callbackUrl(req));
+  url.searchParams.set("state", state);
+
+  const res = NextResponse.redirect(url);
+  res.cookies.set(STATE_COOKIE, state, cookieOpts(600));
+  return res;
+}

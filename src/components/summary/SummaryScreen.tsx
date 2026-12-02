@@ -166,7 +166,7 @@ export function SummaryScreen({ data, onReplay }: { data: WrapData; onReplay: ()
               Replay the story
             </button>
             {!data.includesPrivate && (
-              <a href="/api/github/install" className="hover:text-frost">
+              <a href="/api/github/login" className="hover:text-frost">
                 Add private repos
               </a>
             )}

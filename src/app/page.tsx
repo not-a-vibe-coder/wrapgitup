@@ -59,7 +59,7 @@ export default function Home() {
           <div className="mt-10 flex flex-col gap-4">
             <UnwrapForm />
             <a
-              href="/api/github/install"
+              href="/api/github/login"
               className="glass inline-flex w-fit items-center gap-2.5 rounded-full px-5 py-3 text-[15px] font-medium transition-colors hover:bg-white/10"
             >
               <LockIcon />
