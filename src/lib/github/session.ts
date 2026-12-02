@@ -5,6 +5,7 @@
 
 export const SESSION_COOKIE = "wgu_session";
 export const STATE_COOKIE = "wgu_state";
+export const YEAR_COOKIE = "wgu_year";
 
 export type Session = { token: string; login: string; exp: number };
 

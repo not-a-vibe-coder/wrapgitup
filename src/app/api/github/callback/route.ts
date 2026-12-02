@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { appConfig, callbackUrl, cookieOpts } from "@/lib/github/oauth";
-import { sealSession, SESSION_COOKIE, STATE_COOKIE } from "@/lib/github/session";
+import { sealSession, SESSION_COOKIE, STATE_COOKIE, YEAR_COOKIE } from "@/lib/github/session";
 
 const GH = { Accept: "application/vnd.github+json", "User-Agent": "wrapgitup", "X-GitHub-Api-Version": "2022-11-28" };
 
@@ -42,6 +42,7 @@ export async function GET(req: NextRequest) {
   const maxAge = Math.min(tok.expires_in ?? 8 * 3600, 8 * 3600);
   const sealed = await sealSession({ token: tok.access_token, login: me.login, exp: Date.now() + maxAge * 1000 });
 
+  const year = req.cookies.get(YEAR_COOKIE)?.value;
   // Signed in but the app isn't installed anywhere yet → send them to pick repos.
   const inst = (await (await fetch("https://api.github.com/user/installations", { headers: auth, cache: "no-store" })).json()) as {
     total_count?: number;
@@ -49,10 +50,14 @@ export async function GET(req: NextRequest) {
   const next =
     inst.total_count === 0
       ? `https://github.com/apps/${cfg.slug}/installations/new`
-      : new URL(`/wrap/${encodeURIComponent(me.login)}?private=1`, req.url).toString();
+      : new URL(
+          `/wrap/${encodeURIComponent(me.login)}?private=1${year ? `&year=${year}` : ""}`,
+          req.url,
+        ).toString();
 
   const res = NextResponse.redirect(next);
   res.cookies.set(SESSION_COOKIE, sealed, cookieOpts(maxAge));
   res.cookies.delete(STATE_COOKIE);
+  if (inst.total_count !== 0) res.cookies.delete(YEAR_COOKIE);
   return res;
 }

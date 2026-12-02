@@ -16,15 +16,16 @@ const noop = () => () => {};
 /** True only in the browser; the wrap is personal data, so it never renders on the server. */
 const useMounted = () => useSyncExternalStore(noop, () => true, () => false);
 
-function ErrorScreen({ login, failure }: { login: string; failure: WrapFailure }) {
+function ErrorScreen({ login, failure, year }: { login: string; failure: WrapFailure; year?: number }) {
+  const ys = year ? `year=${year}` : "";
   const actions: { href: string; label: string; primary?: boolean }[] = [];
-  if (failure.error === "auth_required") actions.push({ href: "/api/github/login", label: "Connect GitHub", primary: true });
+  if (failure.error === "auth_required") actions.push({ href: `/api/github/login${ys ? `?${ys}` : ""}`, label: "Connect GitHub", primary: true });
   if (failure.error === "wrong_user" && failure.viewer)
-    actions.push({ href: `/wrap/${failure.viewer}?private=1`, label: `Unwrap @${failure.viewer}`, primary: true });
+    actions.push({ href: `/wrap/${failure.viewer}?private=1${ys ? `&${ys}` : ""}`, label: `Unwrap @${failure.viewer}`, primary: true });
   if (failure.error === "auth_required" || failure.error === "wrong_user")
-    actions.push({ href: `/wrap/${login}`, label: "Public wrap only" });
+    actions.push({ href: `/wrap/${login}${ys ? `?${ys}` : ""}`, label: "Public wrap only" });
   if (failure.error === "rate_limited" || failure.error === "github_error")
-    actions.push({ href: `/wrap/${login}`, label: "Try again", primary: true });
+    actions.push({ href: `/wrap/${login}${ys ? `?${ys}` : ""}`, label: "Try again", primary: true });
   actions.push({ href: "/", label: "Try another username" });
 
   return (
@@ -64,9 +65,9 @@ function ErrorScreen({ login, failure }: { login: string; failure: WrapFailure }
   );
 }
 
-export function WrapExperience({ login, includePrivate }: { login: string; includePrivate: boolean }) {
+export function WrapExperience({ login, includePrivate, year }: { login: string; includePrivate: boolean; year?: number }) {
   const isDemo = login.toLowerCase() === "demo";
-  const [data, setData] = useState<WrapData | null>(() => (isDemo ? mockWrap("demo", includePrivate) : null));
+  const [data, setData] = useState<WrapData | null>(() => (isDemo ? mockWrap("demo", includePrivate, year) : null));
   const [failure, setFailure] = useState<WrapFailure | null>(null);
   const [phase, setPhase] = useState<Phase>("loading");
   const toStory = useCallback(() => setPhase("story"), []);
@@ -82,6 +83,7 @@ export function WrapExperience({ login, includePrivate }: { login: string; inclu
     const ctrl = new AbortController();
     const q = new URLSearchParams({ login, tz: String(new Date().getTimezoneOffset()) });
     if (includePrivate) q.set("private", "1");
+    if (year) q.set("year", String(year));
     fetch(`/api/wrap?${q}`, { signal: ctrl.signal })
       .then(async (res) => {
         const body = await res.json();
@@ -92,10 +94,10 @@ export function WrapExperience({ login, includePrivate }: { login: string; inclu
         if (e.name !== "AbortError") setFailure({ error: "github_error", message: "Couldn't reach wrapgitup. Check your connection." });
       });
     return () => ctrl.abort();
-  }, [login, includePrivate, isDemo]);
+  }, [login, includePrivate, isDemo, year]);
 
   if (!mounted) return <div className="fixed inset-0 bg-ink" />;
-  if (failure) return <ErrorScreen login={login} failure={failure} />;
+  if (failure) return <ErrorScreen login={login} failure={failure} year={year} />;
   if (phase === "loading" || !data)
     return <Loader login={login} includesPrivate={includePrivate} data={data} onDone={toStory} />;
   if (phase === "story") return <StoryPlayer data={data} onDone={toSummary} />;

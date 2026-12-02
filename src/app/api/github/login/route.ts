@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { appConfig, callbackUrl, cookieOpts } from "@/lib/github/oauth";
-import { randomState, STATE_COOKIE } from "@/lib/github/session";
+import { randomState, STATE_COOKIE, YEAR_COOKIE } from "@/lib/github/session";
 
 /** Step 1 of the private flow: ask GitHub who the user is (GitHub App user authorization). */
 export function GET(req: NextRequest) {
@@ -15,5 +15,7 @@ export function GET(req: NextRequest) {
 
   const res = NextResponse.redirect(url);
   res.cookies.set(STATE_COOKIE, state, cookieOpts(600));
+  const year = req.nextUrl.searchParams.get("year");
+  if (year && /^\d{4}$/.test(year)) res.cookies.set(YEAR_COOKIE, year, cookieOpts(1800));
   return res;
 }

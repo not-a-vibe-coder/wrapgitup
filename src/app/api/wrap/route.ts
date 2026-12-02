@@ -13,6 +13,9 @@ export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams;
   const login = q.get("login") ?? "";
   const wantsPrivate = q.get("private") === "1";
+  const thisYear = new Date().getUTCFullYear();
+  const yearParam = Number(q.get("year") || thisYear);
+  const year = Number.isInteger(yearParam) && yearParam >= 2008 && yearParam <= thisYear ? yearParam : thisYear;
   const tzOffset = Math.max(-840, Math.min(840, Number(q.get("tz")) || 0));
 
   if (!USERNAME.test(login)) {
@@ -48,7 +51,7 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const data = await fetchWrap({ login, token, includesPrivate, tzOffset });
+    const data = await fetchWrap({ login, token, includesPrivate, tzOffset, year });
     return NextResponse.json(data, { headers: { "Cache-Control": "private, max-age=300" } });
   } catch (e) {
     if (e instanceof WrapError) {
