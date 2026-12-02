@@ -17,15 +17,17 @@ export type PaletteName = keyof typeof PALETTES;
 export function Atmosphere({
   palette = "dusk",
   intensity = 1,
+  fixed = false,
   className = "",
 }: {
   palette?: PaletteName;
   intensity?: number;
+  fixed?: boolean;
   className?: string;
 }) {
   const colors = PALETTES[palette];
   return (
-    <div className={`absolute inset-0 overflow-hidden ${className}`} aria-hidden>
+    <div className={`${fixed ? "fixed" : "absolute"} inset-0 overflow-hidden ${className}`} aria-hidden>
       <div className="aurora" style={{ opacity: intensity } as CSSProperties}>
         {colors.map((c, i) => (
           <div key={i} className="aurora-blob" style={{ backgroundColor: c }} />
