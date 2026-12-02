@@ -74,20 +74,19 @@ body {
     0 30px 80px -40px rgba(0, 0, 0, 0.7);
 }
 
-/* Giant numerals cut from glass: translucent fill, hairline edge, top specular. */
+/* Giant numerals cut from glass: bright specular top fading to translucent, soft edge glow. */
 .glass-type {
   color: transparent;
   background-image: linear-gradient(
-    172deg,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(255, 255, 255, 0.55) 34%,
-    rgba(255, 255, 255, 0.16) 62%,
-    rgba(255, 255, 255, 0.32) 100%
+    176deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.78) 30%,
+    rgba(255, 255, 255, 0.34) 58%,
+    rgba(255, 255, 255, 0.5) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
-  filter: drop-shadow(0 10px 40px rgba(13, 10, 30, 0.35));
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.55)) drop-shadow(0 12px 40px rgba(13, 10, 30, 0.35));
 }
 
 /* ---------- Aurora ---------- */
